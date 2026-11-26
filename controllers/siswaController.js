@@ -65,12 +65,11 @@ module.exports = {
     update: async (req, res, next) => {
         try {
             const id = parseInt(req.params.id, 10);
-            const { nama_siswa, alamat_siswa, jurusan_siswa } = req.body;
+            const { alamat_siswa, jurusan_siswa } = req.body;
 
             // build dynamic update (simple)
             const fields = [];
             const values = [];
-            if (nama_siswa !== undefined) { fields.push('nama_siswa = ?'); values.push(nama_siswa); }
             if (alamat_siswa !== undefined) { fields.push('alamat_siswa = ?'); values.push(alamat_siswa); }
             if (jurusan_siswa !== undefined) { fields.push('jurusan_siswa = ?'); values.push(jurusan_siswa); }
 
